@@ -1,0 +1,64 @@
+project:
+  task_name: macrolide_v03_exact
+  method_profile: v03_model_difficulty_balanced_scaffold
+
+data:
+  train_csv: train.csv
+  design_csv: designed.csv
+  smiles_column: smiles
+  label_column: label
+  name_column: name
+
+paths:
+  scage_dir: pretrain
+  pretrain_checkpoint: pretrain/weights/pretrain/pretrain.pth
+  features_dir: features
+  splits_dir: splits
+  models_dir: models/macrolidepre
+  results_dir: results
+  logs_dir: finetune_result/macrolidepre
+
+model:
+  embed_dim: 512
+  hidden_dim: 256
+  layer_num: 6
+  num_heads: 16
+  dist_bar: [20, 100]
+  encoder_dropout: 0.1
+  head_dropout: 0.2
+
+training:
+  optimizer: adam
+  learning_rate: 3.0e-5
+  weight_decay: 5.0e-4
+  batch_size: 32
+  lr_scheduler: "None"
+  max_epochs: 60
+  patience: 10
+  seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  workers: 2
+  gpu: "0"
+
+features:
+  train_workers: 1
+  design_workers: 1
+  design_shard_size: 5000
+
+split:
+  type: difficulty_balanced_scaffold
+  train_fraction: 0.8
+  valid_fraction: 0.1
+  test_fraction: 0.1
+  include_chirality: false
+  require_both_classes_in_valid_test: true
+  severe_positive_rate_delta: 0.15
+  size_weight: 1.0
+  class_weight: 2.0
+  max_search_steps: 5000
+  split_seed: 1
+  split_candidates: 1000
+
+prediction:
+  threshold: 0.5
+  batch_size: 32
+  workers: 2
