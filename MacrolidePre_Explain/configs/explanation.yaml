@@ -1,0 +1,52 @@
+# All sizes count original heavy atoms, never implicit H or BRICS dummy atoms.
+partition:
+  min_macrocycle_atoms: 12
+  long_branch_atoms: 12
+  min_child_atoms: 3
+  protect_core_exocyclic_double_atoms: true
+  use_chirality: true
+  smarts:
+    - name: hydroxyl
+      pattern: '[OX2H:1]'
+      annotate_maps: [1]
+      protect_maps: []
+    - name: methoxy
+      pattern: '[#6]-[OX2:1]-[CH3:2]'
+      annotate_maps: [1, 2]
+      protect_maps: [1, 2]
+    - name: carbonyl
+      pattern: '[CX3:1]=[OX1:2]'
+      annotate_maps: [1, 2]
+      protect_maps: [1, 2]
+    - name: ester
+      pattern: '[CX3:1](=[OX1:2])-[OX2:3]-[#6]'
+      annotate_maps: [1, 2, 3]
+      protect_maps: [1, 2, 3]
+    - name: dimethylamino
+      pattern: '[NX3,NX4+:1]([CH3:2])[CH3:3]'
+      annotate_maps: [1, 2, 3]
+      protect_maps: [1, 2, 3]
+    - name: amide
+      pattern: '[CX3:1](=[OX1:2])-[NX3:3]'
+      annotate_maps: [1, 2, 3]
+      protect_maps: [1, 2, 3]
+    # Structural annotation, NOT an assertion of a named sugar identity.
+    - name: saturated_six_membered_oxygen_ring
+      pattern: '[O;R:1]1[C;R:2][C;R:3][C;R:4][C;R:5][C;R:6]1'
+      annotate_maps: [1, 2, 3, 4, 5, 6]
+      protect_maps: [1, 2, 3, 4, 5, 6]
+    - name: glycosidic_environment
+      pattern: '[O;R]-[C;R:1]-[O;!R:2]-[C:3]'
+      annotate_maps: [1, 2, 3]
+      protect_maps: []
+    - name: aromatic_six_membered_ring
+      pattern: '[a:1]1[a:2][a:3][a:4][a:5][a:6]1'
+      annotate_maps: [1, 2, 3, 4, 5, 6]
+      protect_maps: []
+    - name: aromatic_five_membered_ring
+      pattern: '[a:1]1[a:2][a:3][a:4][a:5]1'
+      annotate_maps: [1, 2, 3, 4, 5]
+      protect_maps: []
+attribution:
+  zero_tolerance: 0.000001
+  verification_atol: 0.00001
